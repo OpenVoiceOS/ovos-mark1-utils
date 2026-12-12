@@ -7,7 +7,7 @@ from ovos_utils import create_loop
 from ovos_utils.log import LOG
 from ovos_bus_client.util import get_mycroft_bus
 
-from ovos_mark1 import Mark1EnclosureAPI
+from ovos_mark1 import enclosure_api
 
 
 class FaceplateGrid(MutableSequence):
@@ -17,7 +17,7 @@ class FaceplateGrid(MutableSequence):
 
     def __init__(self, grid=None, bus=None):
         self.bus = bus or get_mycroft_bus()
-        self._api = Mark1EnclosureAPI(self.bus)
+        self._api = enclosure_api(self.bus)
         self.grid = []
         for x in range(8):
             self.grid.append([])
