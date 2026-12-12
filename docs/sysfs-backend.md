@@ -37,7 +37,10 @@ To change an existing script, replace `get_mycroft_bus()` with `Mark1SysfsAPI()`
 ## Limits
 
 - Methods that need OVOS services raise `NotImplementedError`: `register`, `system_mute`, `system_unmute`, `mouth_viseme`, `mouth_display_png`, `weather_display`, `activate_mouth_events` and `deactivate_mouth_events`.
-- `mouth_text` accepts up to 52 printable ASCII characters. A longer text raises `ValueError`.
+- `mouth_text` accepts up to 52 printable ASCII characters. A longer text raises `ValueError`. An empty text resets the mouth.
+- A colour value outside 0 to 255 raises `ValueError`.
+- `eyes_timed_spin` with a length of `0` or `None` spins until the next eye command.
+- `eyes_fill` limits the percentage to 0 to 100. The bus API raises `ValueError` for a value above 100.
 - The driver cannot read single pixels. `get_eyes_color` and `get_eyes_pixel_color` return the colours that the object wrote. At start, all pixels have the `pattern_color` of the driver.
 - `Eyes` imports `lingua_franca`, which the package does not list as a dependency. Install it to use `Eyes`.
 

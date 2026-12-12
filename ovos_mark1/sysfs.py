@@ -13,6 +13,12 @@ FILL_MAX = 23
 SPIN_MAX_MS = 600000
 
 
+
+def _hex(r, g, b):
+    if not all(0 <= v <= 255 for v in (r, g, b)):
+        raise ValueError(f"colour values must be between 0-255: {(r, g, b)}")
+    return f"{r:02x}{g:02x}{b:02x}"
+
 class Mark1DriverNotFound(FileNotFoundError):
     """The ``mark1-faceplate`` driver is not bound to a serial device."""
 
@@ -91,14 +97,14 @@ class Mark1SysfsAPI:
         self._set("eyes", f"look {side}")
 
     def eyes_color(self, r=255, g=255, b=255):
-        self._set("pattern_color", f"{r:02x}{g:02x}{b:02x}")
+        self._set("pattern_color", _hex(r, g, b))
         self._set("pattern", "solid")
         self._pixels = [(r, g, b)] * EYE_PIXELS
 
     def eyes_setpixel(self, idx, r=255, g=255, b=255):
         if not 0 <= idx < EYE_PIXELS:
             raise ValueError(f"idx ({idx}) must be between 0-{EYE_PIXELS - 1}")
-        self._set("pixel", f"{idx} {r:02x}{g:02x}{b:02x}")
+        self._set("pixel", f"{idx} {_hex(r, g, b)}")
         self._pixels[idx] = (r, g, b)
 
     def eyes_fill(self, percentage):
@@ -116,7 +122,8 @@ class Mark1SysfsAPI:
         self._set("eyes", "spin")
 
     def eyes_timed_spin(self, length):
-        self._set("eyes", f"spin {min(int(length), SPIN_MAX_MS)}")
+        # the driver refuses "spin 0"; a bare "spin" turns until the next eye command
+        self._set("eyes", f"spin {min(int(length), SPIN_MAX_MS)}" if length else "spin")
 
     def eyes_volume(self, volume):
         self._set("eyes", f"volume {min(max(int(volume), 0), VOLUME_MAX)}")
@@ -147,6 +154,9 @@ class Mark1SysfsAPI:
         self._set("mouth", "smile")
 
     def mouth_text(self, text=""):
+        if not text:  # the driver refuses an empty text
+            self.mouth_reset()
+            return
         if len(text) > MOUTH_TEXT_MAX:
             raise ValueError(f"text is longer than {MOUTH_TEXT_MAX} characters")
         self._set("mouth_text", text)

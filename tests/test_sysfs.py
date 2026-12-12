@@ -225,3 +225,21 @@ def test_faceplate_grid_draws_through_the_sysfs_backend(api, device):
     icon = written(device, "mouth_icon").decode()
     assert icon.startswith("x=0,y=0,cP=1,")
     assert icon.endswith("\n")
+
+
+@pytest.mark.parametrize("length", [0, None])
+def test_timed_spin_without_a_length_spins_until_the_next_command(api, device, length):
+    api.eyes_timed_spin(length)
+    assert written(device, "eyes") == b"spin\n"
+
+
+def test_empty_mouth_text_resets_the_mouth(api, device):
+    api.mouth_text()
+    assert written(device, "mouth") == b"reset\n"
+
+
+def test_colour_out_of_range_is_refused(api):
+    with pytest.raises(ValueError):
+        api.eyes_color(256, 0, 0)
+    with pytest.raises(ValueError):
+        api.eyes_setpixel(0, 0, -1, 0)
