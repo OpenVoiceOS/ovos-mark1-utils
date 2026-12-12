@@ -4,7 +4,7 @@ from ovos_utils import rotate_list
 from lingua_franca.util.colors import Color
 from ovos_bus_client.util import get_mycroft_bus
 
-from ovos_mark1 import Mark1EnclosureAPI
+from ovos_mark1 import enclosure_api
 
 
 class EyePixel:
@@ -55,7 +55,7 @@ class Eye(list):
     def __init__(self, pixel_range, bus=None, color=None):
         super().__init__()
         self.bus = bus or get_mycroft_bus()
-        self.api = Mark1EnclosureAPI(self.bus)
+        self.api = enclosure_api(self.bus)
         for idx in range(pixel_range[0], pixel_range[1]):
             pixel = EyePixel(idx, self.api)
             self.append(pixel)
@@ -203,7 +203,7 @@ class Eyes(list):
     def __init__(self, bus=None, color=None):
         super().__init__()
         self.bus = bus or get_mycroft_bus()
-        self.api = Mark1EnclosureAPI(self.bus)
+        self.api = enclosure_api(self.bus)
         self.right = RightEye(self.bus)
         self.left = LeftEye(self.bus)
         self.color = Color()

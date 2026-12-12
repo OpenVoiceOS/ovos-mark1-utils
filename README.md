@@ -100,6 +100,10 @@ for grid in a:
     sleep(0.5)
 ```
 
+## Without a messagebus
+
+On a Mark 1 with the `mark1-faceplate` kernel driver, pass `Mark1SysfsAPI()` instead of a bus to drive the faceplate directly. See [docs/sysfs-backend.md](./docs/sysfs-backend.md).
+
 ## Related projects
 
 - [OpenVoiceOS/ovos-PHAL-plugin-mk1](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1): the PHAL plugin that receives the messagebus events this library sends and drives the Mark 1 enclosure hardware.
