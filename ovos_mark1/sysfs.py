@@ -13,11 +13,11 @@ FILL_MAX = 23
 SPIN_MAX_MS = 600000
 
 
-
 def _hex(r, g, b):
     if not all(0 <= v <= 255 for v in (r, g, b)):
         raise ValueError(f"colour values must be between 0-255: {(r, g, b)}")
     return f"{r:02x}{g:02x}{b:02x}"
+
 
 class Mark1DriverNotFound(FileNotFoundError):
     """The ``mark1-faceplate`` driver is not bound to a serial device."""
