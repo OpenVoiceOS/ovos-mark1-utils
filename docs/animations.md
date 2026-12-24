@@ -69,13 +69,13 @@ These classes are in `ovos_mark1.faceplate.animations`. Each one also takes `bus
 | `LeftRight(direction='right', start='left')` | Moves the content from side to side. `start` has no effect. Base class. |
 | `UpDown(direction='up')` | Moves the content up and down. Base class. |
 | `CollisionBox(horizontal_direction=None, vertical_direction=None)` | Moves the content and turns it at the edges. With no direction, content away from the edges does not move. Base class. |
-| `SquareWave(direction='r', frequency=3, amplitude=4)` | A square wave that scrolls. `amplitude` is 2, 4 or 6. |
+| `SquareWave(direction='r', frequency=3, amplitude=4)` | A square wave that scrolls. `amplitude` is 2, 4 or 6. Show it with `display(clear="True")`, without `invert=False`. |
 | `StrayDot(start_x=None, start_y=None, horizontal_direction=None, vertical_direction=None)` | One dot that bounces. A start of 0 gives a random position. |
 | `ParticleBox(n_particles=5)` | 1 to 10 particles that bounce and collide |
-| `FallingDots(n=10)` | 1 to 31 dots that fall |
+| `FallingDots(n=10)` | Dots that fall. `n` is 1 to 31 and limits the number of dots. Each frame adds one dot at most, so the mouth shows 8 dots at most. |
 | `StraightParticleShooter(period=None)` | A moving emitter that shoots dots to the right |
 
-The base classes that bounce read the content differently. `UpDown` and `CollisionBox` move pixels of value 1 on a field of 0. `LeftRight` moves pixels of value 0 on a `FaceplateGrid`. To move a ready icon, put the icon class first and the movement second:
+The base classes that bounce read the content differently. `UpDown` and `CollisionBox` move pixels of value 1 on a field of 0. `LeftRight` moves pixels of value 0 on a `FaceplateGrid`. To move a ready icon, put the icon class first and the movement second. `HorizontalScroll` and `VerticalScroll` move every ready icon. `LeftRight` moves only `HeartIcon`, `HollowHeartIcon`, `SkullIcon` and `DeadFishIcon`. The background of each other icon touches both side edges, so `LeftRight` does not move it. `UpDown` and `CollisionBox` do not move an icon that is a text picture.
 
 ```python
 from time import sleep
@@ -104,14 +104,14 @@ These classes are in `ovos_mark1.faceplate.cellular_automaton`. They include Con
 | `GoL(entropy=0)` | Game of Life. An empty grid starts with random pixels. `entropy` random pixels get a random value in each frame. |
 | `LangtonsAnt(ants=1, continuous=True, gen_reverse=False)` | Langton's ant. With `continuous`, an ant wraps at an edge. |
 | `SpaceInvader` | Game of Life with a start picture |
-| `LangtonsLineDisplacer(x=None, y=None, continuous=True)` | One ant on a line |
+| `LangtonsLineDisplacer(x=None, y=None, continuous=True)` | One ant that starts in the row above a line |
 | `LangtonsAntsOscillator(x=None, y=None)` | Two ants |
 | `LangtonsAntsOscillator2(x=None, y=None)` | Two ants, other start directions |
 | `LangtonsAntsOscillator3(x=None, y=None)` | Two ants, other start directions |
 | `LangtonsAntsOscillator4(x=None, y=None)` | Two ants, other start directions |
 | `LangtonsAntsOscillator5(x=None, y=None)` | Two ants, other start directions |
 | `LangtonsAntTrail(x=None, y=None)` | An ant and a reverse ant |
-| `LangtonsAntDotTransporter(x=None, y=None)` | An ant and a reverse ant with two start dots. Give `x` from 0 to 30. |
+| `LangtonsAntDotTransporter(x=None, y=None)` | An ant and a reverse ant with two start dots. Give `x` from 0 to 30. Without `x`, the class takes a random column from 0 to 31, and column 31 raises `IndexError`. |
 | `ElementarAutomata(direction='u', idx=0, seed=None)` | One-dimension automaton. Base class: define `rule()`. |
 | `SierpinskiTriangle(direction='u', seed=None)` | Draws a Sierpinski triangle |
 | `Rule110(direction='u', seed=None)` | Elementary automaton rule 110 |

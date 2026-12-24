@@ -41,7 +41,7 @@ icon = MusicIcon(bus=get_mycroft_bus())
 icon.display(clear="True")
 ```
 
-Pass `clear` as a string on the messagebus. The plugin fails on a boolean ([plugin issue 70](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1/issues/70)). [Connect to the faceplate](docs/connection.md) lists the other limits of the plugin.
+Pass `clear` as a string on the messagebus. The plugin fails on a boolean ([plugin issue 70](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1/issues/70)). [Connect to the faceplate](docs/connection.md) lists other limits of the plugin.
 
 ## Documentation
 

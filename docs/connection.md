@@ -28,6 +28,7 @@ When you pass no bus, the class calls `get_mycroft_bus()` from `ovos-bus-client`
 | `display()` of a grid or an icon | Pass `clear="True"` ([plugin issue 70](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1/issues/70)). |
 | A full-width image on the serial port | The command can overflow the serial buffer ([plugin issue 47](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1/issues/47)). |
 | `mouth_display_png()` | The plugin draws nothing ([plugin issue 71](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1/issues/71)). |
+| `weather_display()` on the serial port | The weather icon does not show ([plugin issue 55](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1/issues/55)). |
 | The [kernel driver](https://github.com/OpenVoiceOS/mycroft-mark1-dkms) on the device | Plugin 0.3.0a1 or later. These versions are prereleases. |
 
 `Eyes` reads the colours from the enclosure when you create it. Without an answer it raises `TimeoutError`. Install a prerelease of the plugin, because no stable release answers this request:
@@ -41,6 +42,8 @@ The plugin also writes to the face, for example when it listens or when OpenVoic
 ## The enclosure API
 
 `Mark1EnclosureAPI` is a subclass of `EnclosureAPI` from `ovos-bus-client`. It adds no method. Use it for the commands of the Arduino firmware: scrolled text, mouth animations and eye commands. The list of methods is in [`ovos_bus_client/apis/enclosure.py`](https://github.com/OpenVoiceOS/ovos-bus-client/blob/dev/ovos_bus_client/apis/enclosure.py).
+
+The prereleases of `ovos-bus-client` mark `EnclosureAPI` as deprecated. They log a deprecation warning when you create a `Mark1EnclosureAPI`. The grid and eye classes create one, so they log the warning too.
 
 ```python
 from ovos_bus_client.util import get_mycroft_bus
