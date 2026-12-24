@@ -1,113 +1,65 @@
-# OVOS Mark1 Client
+# ovos-mark1-utils
+<!-- agent-hint
+covers: what the library does, how to install it, a first example and the page list
+source: setup.py, requirements.txt, ovos_mark1/faceplate/__init__.py, ovos_mark1/faceplate/icons.py
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-This library controls the faceplate and eyes of the Mycroft Mark 1 hardware enclosure. It sends commands over the [OVOS messagebus](https://openvoiceos.github.io/message_spec/phal_mk1/) and gives you pixel-by-pixel control of the 32x8 mouth display and the eye ring.
+This Python library draws on the face of the Mycroft Mark 1. The face has a mouth of 32x8 LEDs and two eye rings of 12 LEDs each. The library gives you pixel control, ready icons and animations. It sends its commands on the [OpenVoiceOS](https://github.com/OpenVoiceOS) messagebus. The import name is `ovos_mark1`.
 
-![Mark 1 device showing a custom faceplate icon](./demo/86788719_10157996735085818_3139665318654246912_n.jpg)
+![Mark 1 faceplate that shows the text JarbasAI on the mouth, with both eye rings lit](demo/86788719_10157996735085818_3139665318654246912_n.jpg)
 
 ## Install
 
 ```bash
-pip install ovos-mark1-utils
+uv pip install ovos-mark1-utils
 ```
 
-## Usage
+The eye classes also need `ovos-lingua-franca`, which this package does not install ([issue 20](https://github.com/OpenVoiceOS/ovos-mark1-utils/issues/20)).
 
-Draw a custom icon on the mouth display.
+## Quickstart
+
+Preview a ready icon in the terminal. This needs no Mark 1.
 
 ```python
-from ovos_mark1.faceplate import BlackScreen
-class MusicIcon(BlackScreen):
-    str_grid = """
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-XXXXXXXXXXXXXX     XXXXXXXXXXXXX
-XXXXXXXXXXXXXX     XXXXXXXXXXXXX
-XXXXXXXXXXXXXX XXX XXXXXXXXXXXXX
-XXXXXXXXXXXXXX XXX XXXXXXXXXXXXX
-XXXXXXXXXXXXX  XX  XXXXXXXXXXXXX
-XXXXXXXXXXXX   X   XXXXXXXXXXXXX
-XXXXXXXXXXXXX XXX XXXXXXXXXXXXXX
-"""
+from ovos_utils.fakebus import FakeBus
+from ovos_mark1.faceplate.icons import MusicIcon
 
-icon = MusicIcon()
-icon.print()  # show in terminal
-icon.display()  # show in mark1
+icon = MusicIcon(bus=FakeBus())
+icon.print()  # each X is a pixel that display() lights
 ```
 
-Animate the eyes.
+Show the same icon on a Mark 1 that runs OpenVoiceOS with [ovos-PHAL-plugin-mk1](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1).
 
 ```python
-from ovos_mark1.eyes import Eyes
 from ovos_bus_client.util import get_mycroft_bus
+from ovos_mark1.faceplate.icons import MusicIcon
 
-bus = get_mycroft_bus("0.0.0.0")
-
-eyes = Eyes(bus)
-eyes.hue_spin()
+icon = MusicIcon(bus=get_mycroft_bus())
+icon.display(clear="True")
 ```
 
-Build your own faceplate animation. Subclass `FacePlateAnimation` and define an `animate()` method that runs on each frame.
+Pass `clear` as a string on the messagebus. The plugin fails on a boolean ([plugin issue 70](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1/issues/70)). [Connect to the faceplate](docs/connection.md) lists the other limits of the plugin.
 
-```python
-# it's snowing !
-class FallingDots(FacePlateAnimation):
-    def __init__(self, n=10, bus=None):
-        super().__init__(bus=bus)
-        self._create = True
-        assert 0 < n < 32
-        self.n = n
+## Documentation
 
-    @property
-    def n_dots(self):
-        n = 0
-        for y in range(self.height):
-            for x in range(self.width):
-                if self.grid[y][x]:
-                    n += 1
-        return n
-
-    def animate(self):
-        self.move_down()
-        if self._create:
-            if random.choice([True, False]):
-                self._create = False
-                x = random.randint(0, self.width - 1)
-                self.grid[0][x] = 1
-        if self.n_dots < self.n:
-            self._create = True
-```
-
-Use a prebuilt animation.
-
-```python
-from ovos_mark1.faceplate.animations import ParticleBox
-from ovos_utils.messagebus import get_mycroft_bus
-from time import sleep
-
-bus = get_mycroft_bus("0.0.0.0")
-
-for faceplate in ParticleBox(bus=bus):
-    faceplate.display(invert=False)
-    sleep(0.5)
-
-
-from ovos_mark1.faceplate.cellular_automaton import Rule110
-
-a = Rule110(bus=bus)
-
-for grid in a:
-    grid.print()  # animate in terminal
-    grid.display(invert=False)
-    sleep(0.5)
-```
-
-## Without a messagebus
-
-On a Mark 1 with the `mark1-faceplate` kernel driver, pass `Mark1SysfsAPI()` instead of a bus to drive the faceplate directly. See [docs/sysfs-backend.md](./docs/sysfs-backend.md).
+| Page | What you get there |
+| :--- | :--- |
+| [Connect to the faceplate](docs/connection.md) | The messagebus, the plugin versions that you need, and the enclosure API |
+| [Draw on the mouth](docs/faceplate.md) | The pixel grid, your own icons and the ready icons |
+| [Animations](docs/animations.md) | Your own frames, the ready animations and the cellular automata |
+| [Control the eyes](docs/eyes.md) | Colours, looks, blinks and spins |
+| [Kernel driver backend](docs/sysfs-backend.md) | Use without a messagebus, from the source of the `dev` branch |
+| [OVOS technical manual: Mark 1](https://openvoiceos.github.io/beta-technical-manual/mark1/) | The Mark 1 in OpenVoiceOS |
 
 ## Related projects
 
-- [OpenVoiceOS/ovos-PHAL-plugin-mk1](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1): the PHAL plugin that receives the messagebus events this library sends and drives the Mark 1 enclosure hardware.
+- [ovos-PHAL-plugin-mk1](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1) receives the messages and drives the hardware.
+- [mycroft-mark1-dkms](https://github.com/OpenVoiceOS/mycroft-mark1-dkms) is a Linux kernel driver for the faceplate.
+- [PHAL Mark 1 message specification](https://openvoiceos.github.io/message_spec/phal_mk1/) lists the bus messages.
 
 ## License
 
-Apache License 2.0. See [LICENSE](./LICENSE).
+Apache License 2.0. See [LICENSE](LICENSE).
