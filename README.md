@@ -31,7 +31,7 @@ icon = MusicIcon(bus=FakeBus())
 icon.print()  # each X is a pixel that display() lights
 ```
 
-Show the same icon on a Mark 1 that runs OpenVoiceOS with [ovos-PHAL-plugin-mk1](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1).
+Show the same icon on a Mark 1 that runs OpenVoiceOS with [ovos-PHAL-plugin-mk1](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1). Use plugin 0.1.6a1 or later, which is a prerelease. The stable release 0.1.3 does not load with `ovos-utils` 0.8.5 or later.
 
 ```python
 from ovos_bus_client.util import get_mycroft_bus

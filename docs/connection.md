@@ -24,6 +24,7 @@ When you pass no bus, the class calls `get_mycroft_bus()` from `ovos-bus-client`
 
 | You use | What you need |
 | :--- | :--- |
+| Any command, with `ovos-utils` 0.8.5 or later | Plugin 0.1.6a1 or later. These versions are prereleases. The stable release 0.1.3 does not load, because it imports a module that these versions of `ovos-utils` do not have. |
 | `Eyes`, or `get_eyes_color()` | Plugin 0.1.7a1 or later. These versions are prereleases. |
 | `display()` of a grid or an icon | Pass `clear="True"` ([plugin issue 70](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1/issues/70)). |
 | A full-width image on the serial port | The command can overflow the serial buffer ([plugin issue 47](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1/issues/47)). |
@@ -31,7 +32,7 @@ When you pass no bus, the class calls `get_mycroft_bus()` from `ovos-bus-client`
 | `weather_display()` on the serial port | The weather icon does not show ([plugin issue 55](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1/issues/55)). |
 | The [kernel driver](https://github.com/OpenVoiceOS/mycroft-mark1-dkms) on the device | Plugin 0.3.0a1 or later. These versions are prereleases. |
 
-`Eyes` reads the colours from the enclosure when you create it. Without an answer it raises `TimeoutError`. Install a prerelease of the plugin, because no stable release answers this request:
+`Eyes` reads the colours from the enclosure when you create it. Without an answer it raises `TimeoutError`. Install a prerelease of the plugin, because the stable release 0.1.3 does not load with `ovos-utils` 0.8.5 or later. It also does not answer the colour request:
 
 ```bash
 uv pip install --prerelease=allow ovos-PHAL-plugin-mk1

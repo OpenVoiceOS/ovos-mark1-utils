@@ -75,7 +75,7 @@ These classes are in `ovos_mark1.faceplate.animations`. Each one also takes `bus
 | `FallingDots(n=10)` | Dots that fall. `n` is 1 to 31 and limits the number of dots. Each frame adds one dot at most, so the mouth shows 8 dots at most. |
 | `StraightParticleShooter(period=None)` | A moving emitter that shoots dots to the right |
 
-The base classes that bounce read the content differently. `UpDown` and `CollisionBox` move pixels of value 1 on a field of 0. `LeftRight` moves pixels of value 0 on a `FaceplateGrid`. To move a ready icon, put the icon class first and the movement second. `HorizontalScroll` and `VerticalScroll` move every ready icon. `LeftRight` moves only `HeartIcon`, `HollowHeartIcon`, `SkullIcon` and `DeadFishIcon`. The background of each other icon touches both side edges, so `LeftRight` does not move it. `UpDown` and `CollisionBox` do not move an icon that is a text picture.
+The base classes that bounce read the content differently. `UpDown` and `CollisionBox` move pixels of value 1 on a field of 0. `LeftRight` moves pixels of value 0 on a `FaceplateGrid`. To move a ready icon, put the icon class first and the movement second. `HorizontalScroll` and `VerticalScroll` move every ready icon. `LeftRight` moves only `HeartIcon`, `HollowHeartIcon`, `SkullIcon` and `DeadFishIcon`. The background of each other icon touches both side edges, so `LeftRight` does not move it. `UpDown` moves only `CloudyIcon` and `SnowIcon`. `CollisionBox` moves only the 8 weather icons, from `SunnyIcon` to `WindIcon`. Give it a `horizontal_direction` to move all of them.
 
 ```python
 from time import sleep
