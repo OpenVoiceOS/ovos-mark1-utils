@@ -37,7 +37,7 @@ eyes.blink_once()
 
 ## Pixels and single eyes
 
-`eyes[0]` to `eyes[23]` are the pixels. `eyes.left` holds pixels 0 to 11 and `eyes.right` holds pixels 12 to 23. The firmware uses pixels 0 to 11 for the right eye. So the colour methods of `eyes.left` act on the right eye, and `eyes.left.blink_once()` blinks the left eye. `eyes.right` has the opposite fault.
+`eyes[0]` to `eyes[23]` are the pixels. `eyes.left` holds pixels 0 to 11 and `eyes.right` holds pixels 12 to 23. The firmware uses pixels 0 to 11 for the right eye. So the colour methods of `eyes.left` act on the right eye, and `eyes.left.blink_once()` blinks the left eye. `eyes.right` has the opposite fault ([issue 23](https://github.com/OpenVoiceOS/ovos-mark1-utils/issues/23)).
 
 A single eye has `change_color`, `set_hue`, `set_saturation`, `set_luminance`, `on`, `off`, `blink_once`, `blink` and the three spin methods. Its `on()` and `off()` set the luminance of its pixels to 1 and 0.
 
@@ -77,7 +77,7 @@ Each method in this table is a loop. It runs until you stop the program or until
 | :--- | :--- |
 | `saturation_spin(speed=0.05)` | Turns a saturation gradient around the rings |
 | `luminance_spin(speed=0.05)` | Turns a luminance gradient around the rings |
-| `hue_spin(speed=0.05)` | Sets a hue gradient, then fails with `AttributeError`. `eyes.left.hue_spin()` and `eyes.right.hue_spin()` do not have this fault. |
+| `hue_spin(speed=0.05)` | Sets a hue gradient, then fails with `AttributeError` ([issue 22](https://github.com/OpenVoiceOS/ovos-mark1-utils/issues/22)). `eyes.left.hue_spin()` and `eyes.right.hue_spin()` do not have this fault. |
 | `flash(speed=0.2)` | Switches the eyes on and off |
 | `rainbow_flash(speed=0.2)` | Fails: it passes a colour name ([issue 21](https://github.com/OpenVoiceOS/ovos-mark1-utils/issues/21)) |
 | `beacon(speed=0.1)` | Changes the brightness up and down |
