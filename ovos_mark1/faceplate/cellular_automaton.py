@@ -344,13 +344,11 @@ class LangtonsAntDotTransporter(LangtonsAnt):
         y = y if y is not None else random.randint(0, self.height - 1)
         dir1 = dir2 = "u"
         ant1 = self.ant_factory(x, y, dir1)
-        ant2 = self.ant_factory(x + 1, y, dir2, reverse=True)
+        reverse_x = (x + 1) % self.width
+        ant2 = self.ant_factory(reverse_x, y, dir2, reverse=True)
         self.ants += [ant1, ant2]
         # initial grid
-        if y + 1 == self.height:
-            self.grid[0][x + 1] = 1  # bellow anti-ant
-        else:
-            self.grid[y + 1][x + 1] = 1  # bellow anti-ant
+        self.grid[(y + 1) % self.height][reverse_x] = 1  # below reverse ant
         self.grid[y - 1][x] = 1  # above ant
 
 
