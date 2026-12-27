@@ -111,7 +111,7 @@ These classes are in `ovos_mark1.faceplate.cellular_automaton`. They include Con
 | `LangtonsAntsOscillator4(x=None, y=None)` | Two ants, other start directions |
 | `LangtonsAntsOscillator5(x=None, y=None)` | Two ants, other start directions |
 | `LangtonsAntTrail(x=None, y=None)` | An ant and a reverse ant |
-| `LangtonsAntDotTransporter(x=None, y=None)` | An ant and a reverse ant with two start dots. Give `x` from 0 to 30. Without `x`, the class takes a random column from 0 to 31, and column 31 raises `IndexError` ([issue 24](https://github.com/OpenVoiceOS/ovos-mark1-utils/issues/24)). |
+| `LangtonsAntDotTransporter(x=None, y=None)` | An ant and a reverse ant with two start dots. Give `x` from 0 to 31 or leave it out for a random column. At column 31, the reverse ant and its dot wrap to column 0. |
 | `ElementarAutomata(direction='u', idx=0, seed=None)` | One-dimension automaton. Base class: define `rule()`. |
 | `SierpinskiTriangle(direction='u', seed=None)` | Draws a Sierpinski triangle |
 | `Rule110(direction='u', seed=None)` | Elementary automaton rule 110 |
